@@ -1,14 +1,14 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'simple_object.dart';
+part of 'hive_adapters.dart';
 
 // **************************************************************************
-// TypeAdapterGenerator
+// AdaptersGenerator
 // **************************************************************************
 
 class SimpleObjectAdapter extends TypeAdapter<SimpleObject> {
   @override
-  final int typeId = 1;
+  final typeId = 1;
 
   @override
   SimpleObject read(BinaryReader reader) {
@@ -16,10 +16,7 @@ class SimpleObjectAdapter extends TypeAdapter<SimpleObject> {
     final fields = <int, dynamic>{
       for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
     };
-    return SimpleObject(
-      id: fields[0] as String,
-      color: fields[1] as Color,
-    );
+    return SimpleObject(id: fields[0] as String, color: fields[1] as Color);
   }
 
   @override
