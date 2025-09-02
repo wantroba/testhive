@@ -33,21 +33,18 @@ class _MyAppState extends State<MyApp> {
   @override
   void initState() {
     super.initState();
-    init();
+    saveLoop();
   }
 
-  void init() async{
-    SimpleObject? simpleObject;
-    //UNCOMMENT TO SAVE
-    // simpleObject = SimpleObject(id: "1", color: Colors.red);
-    // save(simpleObject);
-
-    //UNCOMMENT TO LOAD
-    // simpleObject = await load("1");
-
-    setState(() {
-      color = simpleObject?.color ?? Colors.grey;
-    });
+  void saveLoop() async{
+    int id = 1;
+    while(mounted){
+      SimpleObject simpleObject = SimpleObject(id: id.toString(), color: Colors.red);
+      save(simpleObject);
+      await Future.delayed(const Duration(milliseconds: 100));
+      print("saved $id");
+      id++;
+    }
   }
 
   Future<SimpleObject?> load(String id) async{
@@ -61,7 +58,7 @@ class _MyAppState extends State<MyApp> {
   }
 
   Future<Box<T>> openBox<T>() async {
-    await Hive.openBox<T>(dbName);
+    await Hive.openBox<T>(dbName, compactionStrategy: (a,b) => true);
     return Hive.box<T>(dbName);
   }
 
